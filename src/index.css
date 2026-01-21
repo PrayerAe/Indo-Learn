@@ -1,0 +1,623 @@
+@import "tailwindcss";
+
+/* CSS Custom Properties for theming - Modern & Vibrant */
+@theme {
+  /* Background & Foreground */
+  --color-background: hsl(220 20% 99%);
+  --color-foreground: hsl(224 71% 4%);
+
+  /* Cards & Popovers */
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(224 71% 4%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(224 71% 4%);
+
+  /* Primary - Vibrant Indigo/Purple */
+  --color-primary: hsl(250 91% 63%);
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  /* Secondary - Soft Lavender */
+  --color-secondary: hsl(250 30% 96%);
+  --color-secondary-foreground: hsl(250 50% 35%);
+
+  /* Muted */
+  --color-muted: hsl(220 14% 96%);
+  --color-muted-foreground: hsl(220 9% 46%);
+
+  /* Accent - Vibrant Teal */
+  --color-accent: hsl(172 66% 94%);
+  --color-accent-foreground: hsl(172 66% 30%);
+
+  /* Destructive */
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  /* Border & Input */
+  --color-border: hsl(220 13% 91%);
+  --color-input: hsl(220 13% 91%);
+  --color-ring: hsl(250 91% 63%);
+
+  /* Success - Emerald Green */
+  --color-success: hsl(160 84% 39%);
+  --color-success-foreground: hsl(0 0% 100%);
+
+  /* Warning - Amber */
+  --color-warning: hsl(38 92% 50%);
+  --color-warning-foreground: hsl(38 92% 10%);
+
+  /* Info - Cyan */
+  --color-info: hsl(199 89% 48%);
+  --color-info-foreground: hsl(0 0% 100%);
+
+  /* Border Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  /* Shadows - More elegant with color tints */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 1px 3px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.03), 0 0 0 1px rgb(0 0 0 / 0.02);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.04), 0 0 0 1px rgb(0 0 0 / 0.02);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04), 0 0 0 1px rgb(0 0 0 / 0.02);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.15), 0 0 0 1px rgb(0 0 0 / 0.02);
+  --shadow-glow: 0 0 20px -5px hsl(250 91% 63% / 0.4);
+  --shadow-glow-lg: 0 0 40px -10px hsl(250 91% 63% / 0.5);
+}
+
+/* Base styles */
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Dark mode overrides */
+.dark {
+  --color-background: hsl(224 71% 4%);
+  --color-foreground: hsl(0 0% 98%);
+  --color-card: hsl(224 71% 6%);
+  --color-card-foreground: hsl(0 0% 98%);
+  --color-popover: hsl(224 71% 6%);
+  --color-popover-foreground: hsl(0 0% 98%);
+  --color-primary: hsl(250 91% 70%);
+  --color-primary-foreground: hsl(224 71% 4%);
+  --color-secondary: hsl(250 30% 14%);
+  --color-secondary-foreground: hsl(250 50% 90%);
+  --color-muted: hsl(224 30% 12%);
+  --color-muted-foreground: hsl(220 9% 65%);
+  --color-accent: hsl(172 50% 12%);
+  --color-accent-foreground: hsl(172 66% 75%);
+  --color-destructive: hsl(0 72% 55%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(224 30% 16%);
+  --color-input: hsl(224 30% 16%);
+  --color-ring: hsl(250 91% 70%);
+  --color-success: hsl(160 84% 45%);
+  --color-success-foreground: hsl(160 84% 10%);
+  --color-warning: hsl(38 92% 55%);
+  --color-warning-foreground: hsl(38 92% 10%);
+  --color-info: hsl(199 89% 55%);
+  --color-info-foreground: hsl(199 89% 10%);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-foreground);
+}
+
+/* Selection color */
+::selection {
+  background-color: hsl(250 91% 63% / 0.2);
+  color: inherit;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px -5px hsl(250 91% 63% / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px -5px hsl(250 91% 63% / 0.6);
+  }
+}
+
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-in-right {
+  0% { opacity: 0; transform: translateX(20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Utility animation classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 7s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 15s ease infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.4s ease-out forwards;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+/* Staggered animation delays */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass-subtle {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, hsl(250 91% 63%) 0%, hsl(280 91% 63%) 50%, hsl(310 91% 63%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(45 92% 60%) 50%, hsl(38 92% 50%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient backgrounds */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, hsl(250 91% 63%) 0%, hsl(280 91% 63%) 100%);
+}
+
+.bg-gradient-secondary {
+  background: linear-gradient(135deg, hsl(172 66% 50%) 0%, hsl(199 89% 48%) 100%);
+}
+
+.bg-gradient-warm {
+  background: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(0 84% 60%) 100%);
+}
+
+.bg-gradient-mesh {
+  background:
+    radial-gradient(at 40% 20%, hsl(250 91% 63% / 0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, hsl(199 89% 48% / 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, hsl(172 66% 50% / 0.1) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, hsl(280 91% 63% / 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsl(250 91% 63% / 0.1) 0px, transparent 50%);
+}
+
+/* Hover effect utilities */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.hover-glow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Card hover shine effect */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.card-shine:hover::before {
+  left: 100%;
+}
+
+/* Dot pattern background */
+.bg-dot-pattern {
+  background-image: radial-gradient(hsl(250 91% 63% / 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Grid pattern background */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(hsl(220 13% 91% / 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(220 13% 91% / 0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(hsl(224 30% 16% / 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(224 30% 16% / 0.5) 1px, transparent 1px);
+}
+
+/* ============================================
+   ANIMATED BACKGROUNDS - Course Section
+   ============================================ */
+
+/* Animated gradient orbs */
+@keyframes orb-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(50px, -30px) scale(1.1); }
+  50% { transform: translate(20px, 40px) scale(0.9); }
+  75% { transform: translate(-30px, 20px) scale(1.05); }
+}
+
+@keyframes orb-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-40px, 30px) scale(0.95); }
+  50% { transform: translate(30px, -40px) scale(1.1); }
+  75% { transform: translate(20px, 10px) scale(1); }
+}
+
+@keyframes orb-float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  33% { transform: translate(-20px, -50px) scale(0.9); }
+  66% { transform: translate(40px, 20px) scale(1.15); }
+}
+
+@keyframes color-shift {
+  0%, 100% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(30deg); }
+}
+
+@keyframes wave {
+  0% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(-25px) translateY(10px); }
+  100% { transform: translateX(0) translateY(0); }
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
+  75% { border-radius: 60% 40% 60% 30% / 70% 30% 50% 60%; }
+}
+
+/* Animated background container for courses section */
+.bg-courses-animated {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, hsl(220 20% 99%) 0%, hsl(250 30% 97%) 50%, hsl(199 30% 97%) 100%);
+}
+
+.dark .bg-courses-animated {
+  background: linear-gradient(135deg, hsl(224 71% 4%) 0%, hsl(250 30% 8%) 50%, hsl(224 50% 6%) 100%);
+}
+
+.bg-courses-animated::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, hsl(250 91% 63% / 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -200px;
+  right: -100px;
+  animation: orb-float-1 20s ease-in-out infinite, morph 15s ease-in-out infinite;
+}
+
+.bg-courses-animated::after {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, hsl(172 66% 50% / 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  bottom: -150px;
+  left: -100px;
+  animation: orb-float-2 25s ease-in-out infinite, morph 18s ease-in-out infinite reverse;
+}
+
+/* Third animated orb */
+.bg-orb-extra {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, hsl(38 92% 50% / 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: orb-float-3 22s ease-in-out infinite, color-shift 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Animated lines/waves */
+.bg-wave-lines {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 Q 25 0, 50 10 T 100 10' stroke='%236366f1' stroke-width='0.5' fill='none' opacity='0.1'/%3E%3C/svg%3E");
+  background-size: 100px 20px;
+  animation: wave 8s linear infinite;
+  opacity: 0.5;
+}
+
+/* Floating particles */
+@keyframes particle-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+  50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(135deg, hsl(250 91% 63%) 0%, hsl(280 91% 63%) 100%);
+  border-radius: 50%;
+  animation: particle-float 4s ease-in-out infinite;
+}
+
+/* Card background patterns */
+.card-pattern-dots {
+  background-image: radial-gradient(circle, hsl(250 91% 63% / 0.08) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.card-pattern-diagonal {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    hsl(250 91% 63% / 0.03) 10px,
+    hsl(250 91% 63% / 0.03) 11px
+  );
+}
+
+/* Course card gradient overlays */
+.card-gradient-green {
+  background: linear-gradient(135deg,
+    hsl(160 84% 39% / 0.9) 0%,
+    hsl(172 66% 40% / 0.95) 50%,
+    hsl(160 84% 35% / 0.9) 100%
+  );
+}
+
+.card-gradient-blue {
+  background: linear-gradient(135deg,
+    hsl(217 91% 60% / 0.9) 0%,
+    hsl(250 91% 63% / 0.95) 50%,
+    hsl(199 89% 48% / 0.9) 100%
+  );
+}
+
+.card-gradient-purple {
+  background: linear-gradient(135deg,
+    hsl(280 91% 60% / 0.9) 0%,
+    hsl(310 91% 55% / 0.95) 50%,
+    hsl(250 91% 63% / 0.9) 100%
+  );
+}
+
+/* Animated icon container */
+@keyframes icon-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes icon-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes icon-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.icon-animated-pulse {
+  animation: icon-pulse 3s ease-in-out infinite;
+}
+
+.icon-animated-bounce {
+  animation: icon-bounce 2s ease-in-out infinite;
+}
+
+.icon-animated-rotate {
+  animation: icon-rotate 20s linear infinite;
+}
+
+/* Glowing border effect */
+@keyframes border-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px hsl(250 91% 63% / 0.3),
+                0 0 10px hsl(250 91% 63% / 0.2),
+                0 0 20px hsl(250 91% 63% / 0.1);
+  }
+  50% {
+    box-shadow: 0 0 10px hsl(250 91% 63% / 0.5),
+                0 0 20px hsl(250 91% 63% / 0.3),
+                0 0 30px hsl(250 91% 63% / 0.2);
+  }
+}
+
+.border-glow-animated {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Sparkle effect */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, hsl(45 100% 70%) 0%, hsl(38 92% 50%) 100%);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Gradient text variations */
+.text-gradient-blue {
+  background: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(199 89% 48%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-green {
+  background: linear-gradient(135deg, hsl(160 84% 39%) 0%, hsl(172 66% 50%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, hsl(280 91% 60%) 0%, hsl(310 91% 55%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
