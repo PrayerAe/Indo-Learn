@@ -1569,15 +1569,43 @@ export const formalWritingMaterials: LearningMaterial[] = [
   }
 ]
 
-// Export semua materi
-export const allLearningMaterials = [
+// Export semua materi dari file ini
+export const baseMaterials = [
   ...eydMaterials,
   ...academicWritingMaterials,
   ...grammarAdvancedMaterials,
   ...formalWritingMaterials
 ]
 
+// Import materi tambahan dari file lain
+import { beginnerMaterials } from './beginner-materials'
+import { dailyConversationMaterials } from './daily-conversation-materials'
+import { businessMaterials } from './business-materials'
+import { childrenMaterials } from './children-materials'
+import { presentationMaterials } from './presentation-materials'
+import { criticalReadingMaterials } from './critical-reading-materials'
+
+
+// Gabungkan semua materi
+export const allLearningMaterials: LearningMaterial[] = [
+  ...baseMaterials,
+  ...beginnerMaterials,
+  ...dailyConversationMaterials,
+  ...businessMaterials,
+  ...childrenMaterials,
+  ...presentationMaterials,
+  ...criticalReadingMaterials
+]
+
 // Helper function untuk mendapatkan materi berdasarkan lessonId
 export const getMaterialByLessonId = (lessonId: string): LearningMaterial | undefined => {
   return allLearningMaterials.find(m => m.lessonId === lessonId)
 }
+
+// Re-export untuk kemudahan akses
+export { beginnerMaterials } from './beginner-materials'
+export { dailyConversationMaterials } from './daily-conversation-materials'
+export { businessMaterials } from './business-materials'
+export { childrenMaterials } from './children-materials'
+export { presentationMaterials } from './presentation-materials'
+export { criticalReadingMaterials } from './critical-reading-materials'

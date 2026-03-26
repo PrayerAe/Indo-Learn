@@ -1,0 +1,124 @@
+@startuml Activity_Koreksi
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ActivityFontSize 12
+
+skinparam activity {
+  BackgroundColor #FFEAEA
+  BorderColor #DC2626
+  ArrowColor #DC2626
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #D97706
+}
+
+title **Activity Diagram - Koreksi Kalimat IndoLearn**
+
+start
+
+:Pengguna membuka halaman
+**Koreksi Kalimat**;
+
+:Pengguna menginput teks
+kalimat Bahasa Indonesia;
+
+:Klik tombol **"Koreksi"**;
+
+:Sistem memeriksa status koneksi
+(checkOnlineStatus());
+
+if (Koneksi Internet?) then (Online)
+
+  partition "**Hybrid Mode (Online)**" {
+    :Kirim teks ke **LanguageTool API**
+    (correctWithLanguageTool());
+
+    :Terima hasil koreksi dari API
+    (grammar, spelling dari API);
+
+    :Jalankan juga **Rule-Based Corrector**
+    (correctSentence());
+
+    :Gabungkan hasil API + Rule-Based
+    (merge & deduplicate);
+  }
+
+else (Offline)
+
+  partition "**Offline Mode**" {
+    :Jalankan **Rule-Based Corrector**
+    (correctSentence());
+  }
+
+endif
+
+partition "**Proses Koreksi Rule-Based**" {
+  :== **Langkah 1: Cek Preposisi**
+  Pisahkan "dimana" -> "di mana"
+  Pisahkan "kemana" -> "ke mana"
+  Pisahkan "darimana" -> "dari mana";
+
+  :== **Langkah 2: Cek Awalan di-**
+  Gabungkan "di buat" -> "dibuat"
+  Gabungkan "di ambil" -> "diambil"
+  Gabungkan "di tulis" -> "ditulis";
+
+  :== **Langkah 3: Cek Ejaan Kata**
+  Dictionary lookup (wordCorrections)
+  "aktifitas" -> "aktivitas"
+  "nasehat" -> "nasihat"
+  "analisa" -> "analisis";
+
+  :== **Langkah 4: Deteksi Typo**
+  Levenshtein Distance (max=1)
+  Huruf berulang: "saaya" -> "saya"
+  Huruf tertukar: swap adjacent;
+
+  :== **Langkah 5: Tanda Baca**
+  Tambahkan titik/tanya di akhir
+  Deteksi kata tanya -> "?";
+
+  :== **Langkah 6: Kapitalisasi**
+  Huruf pertama kalimat
+  harus kapital;
+
+  :== **Langkah 7: Perbaiki Spasi**
+  Hapus spasi ganda
+  Hapus spasi sebelum tanda baca;
+}
+
+:Deduplikasi koreksi
+(deduplicateCorrections);
+
+:Hitung skor keseluruhan:
+- Spelling error: -15 poin
+- Grammar error: -10 poin
+- Typo: -10 poin
+- Word choice: -8 poin
+- Punctuation: -5 poin
+- Structure: -3 poin
+Skor = max(0, 100 - totalPenalty);
+
+:Generate saran perbaikan
+(generateSuggestions);
+
+:Tampilkan hasil:
+- Teks yang sudah dikoreksi
+- Daftar koreksi (warna per tipe)
+- Skor keseluruhan (0-100)
+- Saran perbaikan (maks 4);
+
+if (Pengguna ingin menyalin?) then (Ya)
+  :Copy teks terkoreksi
+  ke clipboard;
+else (Tidak)
+endif
+
+if (Input teks baru?) then (Ya)
+  :Kembali ke input;
+  detach
+else (Tidak)
+endif
+
+stop
+
+@enduml

@@ -1,0 +1,139 @@
+@startuml Sequence_Pelajaran
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+skinparam sequence {
+  ArrowColor #DC2626
+  LifeLineBorderColor #DC2626
+  LifeLineBackgroundColor #FFEAEA
+  ParticipantBackgroundColor #DC2626
+  ParticipantFontColor white
+  ParticipantBorderColor #991B1B
+  ActorBorderColor #DC2626
+  ActorBackgroundColor #FFEAEA
+  GroupBackgroundColor #FFF5F5
+  GroupBorderColor #DC2626
+  DividerBackgroundColor #FEF3C7
+  DividerBorderColor #D97706
+}
+
+title **Sequence Diagram - Alur Mengikuti Pelajaran IndoLearn**
+
+actor "Pengguna" as User
+participant "Learn.tsx\n(Lesson Player)" as LearnPage
+participant "LessonContent.tsx\n(Content Renderer)" as Content
+participant "useProgressStore\n(Zustand Store)" as ProgressStore
+database "localStorage\n(progress-storage)" as Storage
+
+== Inisialisasi Pelajaran ==
+
+User -> LearnPage : Buka pelajaran\n(/learn/:lessonId)
+activate LearnPage
+
+LearnPage -> LearnPage : Load lesson data\nberdasarkan lessonId
+
+LearnPage -> LearnPage : Set fase awal:\nphase = 'content'
+
+== Fase 1: Content (Materi) ==
+
+LearnPage -> Content : Render materi\n(ContentSection[])
+activate Content
+Content --> User : Tampilkan:\n- Teks, Heading\n- Contoh, Tabel\n- Tips, Warning
+deactivate Content
+
+User -> LearnPage : Klik "Lanjut"
+LearnPage -> LearnPage : phase = 'vocabulary'
+
+== Fase 2: Vocabulary (Kosakata) ==
+
+LearnPage -> Content : Render kosakata\n(Vocabulary[])
+activate Content
+Content --> User : Tampilkan:\n- Kata & Terjemahan\n- Pengucapan\n- Contoh Kalimat
+deactivate Content
+
+User -> LearnPage : Klik "Lanjut"
+LearnPage -> LearnPage : phase = 'flashcard'
+
+== Fase 3: Flashcard ==
+
+LearnPage -> Content : Render flashcard\n(Flashcard[])
+activate Content
+Content --> User : Tampilkan kartu:\n- Depan (pertanyaan)\n- Klik untuk balik\n- Belakang (jawaban)
+
+User -> Content : Balik kartu /\nJawab flashcard
+Content -> Content : Cek jawaban:\nbenar/salah
+
+Content --> User : Feedback:\nBenar / Salah
+deactivate Content
+
+User -> LearnPage : Klik "Lanjut"
+LearnPage -> LearnPage : phase = 'dialog'
+
+== Fase 4: Dialog Interaktif ==
+
+LearnPage -> Content : Render dialog\n(InteractiveDialog)
+activate Content
+Content --> User : Tampilkan:\n- Situasi\n- Karakter\n- Percakapan\n- Latihan role-play
+deactivate Content
+
+User -> LearnPage : Klik "Lanjut"
+LearnPage -> LearnPage : phase = 'writing'
+
+== Fase 5: Writing (Menulis) ==
+
+LearnPage -> Content : Render writing prompt\n(WritingPrompt)
+activate Content
+Content --> User : Tampilkan:\n- Instruksi\n- Area menulis\n- Min/Max kata
+
+User -> Content : Submit tulisan
+Content --> User : Feedback &\nContoh jawaban
+deactivate Content
+
+User -> LearnPage : Klik "Lanjut"
+LearnPage -> LearnPage : phase = 'quiz'
+
+== Fase 6: Quiz ==
+
+LearnPage -> Content : Render quiz\n(QuizQuestion[])
+activate Content
+
+loop Untuk setiap soal
+  Content --> User : Tampilkan soal:\n(MC/Fill/Match/Listen)
+  User -> Content : Pilih/Input jawaban
+  Content -> Content : checkAnswer()
+end
+
+Content -> Content : Hitung total skor\n(sum of points)
+
+Content --> User : Tampilkan hasil:\n- Benar: X/Y soal\n- Skor: Z poin
+deactivate Content
+
+User -> LearnPage : Klik "Selesai"
+LearnPage -> LearnPage : phase = 'complete'
+
+== Fase 7: Complete ==
+
+LearnPage -> ProgressStore : addProgress({\n  userId, courseId,\n  lessonId,\n  completed: true,\n  score: quizScore\n})
+activate ProgressStore
+
+ProgressStore -> ProgressStore : progress.push(newProgress)
+
+LearnPage -> ProgressStore : addXp(xpReward)
+ProgressStore -> ProgressStore : xp += xpReward\nlevel = floor(xp/100) + 1
+
+LearnPage -> ProgressStore : updateStreak({\n  currentStreak++,\n  lastActivityDate: now\n})
+
+ProgressStore -> Storage : persist(state)
+activate Storage
+Storage --> ProgressStore : Tersimpan
+deactivate Storage
+
+ProgressStore --> LearnPage : State updated
+deactivate ProgressStore
+
+LearnPage --> User : Tampilkan layar selesai:\n- XP didapat: +{xpReward}\n- Level saat ini\n- Streak hari ke-N\n- Tombol "Lanjut Belajar"
+
+deactivate LearnPage
+
+@enduml

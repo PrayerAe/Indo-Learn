@@ -1,0 +1,99 @@
+@startuml UseCase_IndoLearn
+skinparam backgroundColor white
+skinparam usecaseFontSize 11
+skinparam actorFontSize 12
+skinparam packageFontSize 14
+skinparam shadowing false
+skinparam handwritten false
+
+skinparam usecase {
+  BackgroundColor #FFEAEA
+  BorderColor #DC2626
+  ArrowColor #DC2626
+}
+
+skinparam actor {
+  BackgroundColor #DC2626
+  BorderColor #991B1B
+}
+
+skinparam package {
+  BackgroundColor #FFF5F5
+  BorderColor #DC2626
+}
+
+title **Use Case Diagram - IndoLearn**\nPlatform Pembelajaran Bahasa Indonesia
+
+left to right direction
+
+actor "Pengguna\n(Pelajar)" as User
+actor "LanguageTool\nAPI" as API
+
+rectangle "Sistem IndoLearn" {
+
+  package "Autentikasi" {
+    usecase "Register" as UC1
+    usecase "Login" as UC2
+  }
+
+  package "Manajemen Kursus" {
+    usecase "Melihat Katalog\nKursus" as UC3
+    usecase "Memfilter Kursus\n(Level & Kategori)" as UC4
+    usecase "Melihat Detail\nKursus" as UC5
+  }
+
+  package "Pembelajaran" {
+    usecase "Mengikuti\nPelajaran" as UC6
+    usecase "Belajar\nKosakata" as UC7
+    usecase "Latihan\nFlashcard" as UC8
+    usecase "Latihan Dialog\nInteraktif" as UC9
+    usecase "Latihan\nMenulis" as UC10
+    usecase "Mengerjakan\nQuiz" as UC11
+  }
+
+  package "Fitur Tambahan" {
+    usecase "Koreksi\nKalimat" as UC12
+    usecase "Mencari\nKamus" as UC13
+    usecase "Chat AI" as UC14
+    usecase "Latihan\nHarian" as UC15
+  }
+
+  package "Gamifikasi & Profil" {
+    usecase "Melihat\nDashboard" as UC16
+    usecase "Melihat\nLeaderboard" as UC17
+    usecase "Mengelola\nProfil" as UC18
+    usecase "Melihat\nProgress & XP" as UC19
+  }
+}
+
+' Relasi Aktor
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC12
+User --> UC13
+User --> UC14
+User --> UC15
+User --> UC16
+User --> UC17
+User --> UC18
+User --> UC19
+
+' Relasi Include
+UC6 ..> UC7 : <<include>>
+UC6 ..> UC11 : <<include>>
+UC11 ..> UC19 : <<include>>
+
+' Relasi Extend
+UC6 ..> UC8 : <<extend>>
+UC6 ..> UC9 : <<extend>>
+UC6 ..> UC10 : <<extend>>
+UC3 ..> UC4 : <<extend>>
+
+' Relasi API
+UC12 --> API : <<uses>>
+
+@enduml

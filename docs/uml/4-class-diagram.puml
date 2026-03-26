@@ -1,0 +1,338 @@
+@startuml Class_IndoLearn
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classFontSize 12
+skinparam classAttributeFontSize 10
+
+skinparam class {
+  BackgroundColor #FFEAEA
+  BorderColor #DC2626
+  ArrowColor #991B1B
+  HeaderBackgroundColor #DC2626
+  FontColor black
+  HeaderFontColor white
+}
+
+title **Class Diagram - IndoLearn**\nPlatform Pembelajaran Bahasa Indonesia
+
+' ===== ENUMERATIONS =====
+enum Level {
+  beginner
+  intermediate
+  advanced
+}
+
+enum CourseCategory {
+  bipa
+  children
+  business
+  daily
+  academic
+  writing
+  grammar
+}
+
+enum ContentType {
+  text
+  vocabulary
+  audio
+  video
+  quiz
+}
+
+enum QuestionType {
+  multiple_choice
+  fill_blank
+  matching
+  listening
+  speaking
+}
+
+enum LessonPhase {
+  content
+  vocabulary
+  flashcard
+  dialog
+  writing
+  quiz
+  complete
+}
+
+enum CorrectionType {
+  grammar
+  spelling
+  punctuation
+  word_choice
+  structure
+  typo
+}
+
+' ===== MAIN CLASSES =====
+
+class User {
+  - id: string
+  - email: string
+  - name: string
+  - avatar: string [0..1]
+  - level: number
+  - xp: number
+  - streak: number
+  - createdAt: Date
+  - updatedAt: Date
+  --
+  + login(user: User): void
+  + logout(): void
+  + updateUser(updates: Partial<User>): void
+}
+
+class Course {
+  - id: string
+  - title: string
+  - description: string
+  - level: Level
+  - imageUrl: string [0..1]
+  - totalLessons: number
+  - estimatedHours: number
+  - category: CourseCategory
+  --
+  + getLessons(): Lesson[]
+  + filterByLevel(level: Level): Course[]
+  + filterByCategory(cat: CourseCategory): Course[]
+}
+
+class Lesson {
+  - id: string
+  - courseId: string
+  - title: string
+  - description: string
+  - order: number
+  - xpReward: number
+  - content: LessonContent[]
+  --
+  + getContent(): LessonContent[]
+  + getPhase(): LessonPhase
+  + complete(): void
+}
+
+class LessonContent {
+  - id: string
+  - type: ContentType
+  - data: unknown
+}
+
+class Vocabulary {
+  - id: string
+  - word: string
+  - translation: string
+  - pronunciation: string
+  - audioUrl: string [0..1]
+  - example: string
+  - exampleTranslation: string
+  --
+  + playAudio(): void
+}
+
+class Flashcard {
+  - id: string
+  - lessonId: string
+  - front: string
+  - back: string
+  - hint: string [0..1]
+  - category: FlashcardCategory
+  - difficulty: Difficulty
+  --
+  + flip(): void
+  + checkAnswer(answer: string): boolean
+}
+
+class FlashcardProgress {
+  - id: string
+  - userId: string
+  - flashcardId: string
+  - status: FlashcardStatus
+  - correctCount: number
+  - incorrectCount: number
+  - lastReviewed: Date [0..1]
+  - nextReview: Date [0..1]
+  --
+  + updateStatus(): void
+}
+
+class Quiz {
+  - id: string
+  - lessonId: string
+  - questions: QuizQuestion[]
+  --
+  + submit(): number
+  + evaluate(): void
+  + getScore(): number
+}
+
+class QuizQuestion {
+  - id: string
+  - type: QuestionType
+  - question: string
+  - options: string[] [0..1]
+  - correctAnswer: string
+  - explanation: string [0..1]
+  - points: number
+  --
+  + checkAnswer(answer: string): boolean
+}
+
+class InteractiveDialog {
+  - id: string
+  - lessonId: string
+  - title: string
+  - situation: string
+  - characters: string[]
+  - dialog: DialogLine[]
+  - practicePrompts: DialogPractice[] [0..1]
+  --
+  + startPractice(): void
+}
+
+class DialogLine {
+  - speaker: string
+  - text: string
+  - translation: string [0..1]
+  - audio: string [0..1]
+}
+
+class WritingPrompt {
+  - id: string
+  - lessonId: string
+  - type: WritingType
+  - prompt: string
+  - instruction: string
+  - sampleAnswer: string [0..1]
+  - keyPoints: string[] [0..1]
+  - maxWords: number [0..1]
+  - minWords: number [0..1]
+  --
+  + submit(content: string): WritingSubmission
+}
+
+class WritingSubmission {
+  - id: string
+  - userId: string
+  - promptId: string
+  - content: string
+  - submittedAt: Date
+  - feedback: string [0..1]
+  - score: number [0..1]
+}
+
+class UserProgress {
+  - id: string
+  - userId: string
+  - courseId: string
+  - lessonId: string
+  - completed: boolean
+  - score: number [0..1]
+  - completedAt: Date [0..1]
+  --
+  + markComplete(score: number): void
+}
+
+class Streak {
+  - userId: string
+  - currentStreak: number
+  - longestStreak: number
+  - lastActivityDate: Date
+  --
+  + update(): void
+  + reset(): void
+}
+
+class Achievement {
+  - id: string
+  - name: string
+  - description: string
+  - icon: string
+  - xpReward: number
+  - requirement: AchievementRequirement
+  --
+  + checkUnlocked(user: User): boolean
+}
+
+class AchievementRequirement {
+  - type: RequirementType
+  - value: number
+}
+
+class DictionaryEntry {
+  - id: string
+  - word: string
+  - nonStandard: string[] [0..1]
+  - category: DictionaryCategory
+  - partOfSpeech: PartOfSpeech
+  - definition: string
+  - pronunciation: string [0..1]
+  - etymology: string [0..1]
+  - synonyms: string[] [0..1]
+  - antonyms: string[] [0..1]
+  - examples: Examples
+  - relatedWords: string[] [0..1]
+  - notes: string [0..1]
+  --
+  + search(query: string): DictionaryEntry[]
+  + filterByCategory(cat: string): DictionaryEntry[]
+}
+
+class Correction {
+  - original: string
+  - corrected: string
+  - explanation: string
+  - type: CorrectionType
+  - position: Position [0..1]
+  --
+  + apply(text: string): string
+}
+
+class CorrectionResult {
+  - originalText: string
+  - correctedText: string
+  - corrections: Correction[]
+  - overallScore: number
+  - suggestions: string[]
+  --
+  + calculateScore(): number
+  + getSuggestions(): string[]
+}
+
+' ===== RELATIONSHIPS =====
+
+User "1" -- "*" UserProgress : memiliki >
+User "1" -- "1" Streak : memiliki >
+User "1" -- "*" Achievement : membuka >
+User "1" -- "*" FlashcardProgress : memiliki >
+User "1" -- "*" WritingSubmission : membuat >
+
+Course "1" -- "*" Lesson : memiliki >
+Course ..> Level : uses
+Course ..> CourseCategory : uses
+
+Lesson "1" -- "*" LessonContent : memiliki >
+Lesson "1" -- "*" Vocabulary : memiliki >
+Lesson "1" -- "*" Flashcard : memiliki >
+Lesson "1" -- "0..1" Quiz : memiliki >
+Lesson "1" -- "*" InteractiveDialog : memiliki >
+Lesson "1" -- "*" WritingPrompt : memiliki >
+
+Quiz "1" -- "*" QuizQuestion : memiliki >
+
+InteractiveDialog "1" -- "*" DialogLine : berisi >
+
+Flashcard "1" -- "0..1" FlashcardProgress : dilacak oleh >
+
+WritingPrompt "1" -- "*" WritingSubmission : menghasilkan >
+
+UserProgress "*" -- "1" Course : merujuk >
+UserProgress "*" -- "1" Lesson : merujuk >
+
+CorrectionResult "1" -- "*" Correction : mengandung >
+
+Achievement "1" -- "1" AchievementRequirement : memiliki >
+
+@enduml

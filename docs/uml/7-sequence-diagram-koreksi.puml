@@ -1,0 +1,114 @@
+@startuml Sequence_Koreksi
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+skinparam sequence {
+  ArrowColor #DC2626
+  LifeLineBorderColor #DC2626
+  LifeLineBackgroundColor #FFEAEA
+  ParticipantBackgroundColor #DC2626
+  ParticipantFontColor white
+  ParticipantBorderColor #991B1B
+  ActorBorderColor #DC2626
+  ActorBackgroundColor #FFEAEA
+  GroupBackgroundColor #FFF5F5
+  GroupBorderColor #DC2626
+  DividerBackgroundColor #FEF3C7
+  DividerBorderColor #D97706
+}
+
+title **Sequence Diagram - Koreksi Kalimat IndoLearn**
+
+actor "Pengguna" as User
+participant "SentenceCorrection.tsx\n(UI Component)" as CorrPage
+participant "language-tool.ts\n(Hybrid Handler)" as LangTool
+participant "corrector.ts\n(Rule-Based Engine)" as Corrector
+participant "LanguageTool\nAPI (External)" as API
+
+== Input Teks ==
+
+User -> CorrPage : Input teks kalimat\nBahasa Indonesia
+activate CorrPage
+
+User -> CorrPage : Klik "Koreksi"
+
+== Cek Status Koneksi ==
+
+CorrPage -> LangTool : checkOnlineStatus()
+activate LangTool
+
+LangTool -> API : Ping API endpoint
+activate API
+
+alt Online (API tersedia)
+  API --> LangTool : 200 OK
+  deactivate API
+  LangTool --> CorrPage : isOnline = true
+
+  == Mode Hybrid (Online) ==
+
+  CorrPage -> LangTool : correctWithHybrid(text)
+
+  LangTool -> API : POST /check\n{text, language: "id"}
+  activate API
+  API --> LangTool : API Response:\n- matches[]\n- corrections[]\n- categories[]
+  deactivate API
+
+  LangTool -> Corrector : correctSentence(text)
+  activate Corrector
+
+else Offline (API tidak tersedia)
+  API --> LangTool : Timeout / Error
+  LangTool --> CorrPage : isOnline = false
+
+  == Mode Offline ==
+
+  CorrPage -> LangTool : correctWithHybrid(text)
+  LangTool -> Corrector : correctSentence(text)
+  activate Corrector
+end
+
+== Proses Rule-Based Correction ==
+
+Corrector -> Corrector : **1. Cek Preposisi**\nshouldBeSeparated:\n"dimana" -> "di mana"\n"kemana" -> "ke mana"
+
+Corrector -> Corrector : **2. Cek Awalan di-**\nshouldBeCombined:\n"di buat" -> "dibuat"\n"di tulis" -> "ditulis"
+
+Corrector -> Corrector : **3. Cek Ejaan Kata**\nwordCorrections lookup:\n"aktifitas" -> "aktivitas"\n"nasehat" -> "nasihat"\n"gue" -> "saya"
+
+Corrector -> Corrector : **4. Deteksi Typo**\ncheckTypoPatterns():\n- Triple letters\n- Swapped adjacent\nfindSimilarWord():\n- Levenshtein distance <= 1
+
+Corrector -> Corrector : **5. Tanda Baca**\nTambah titik/tanya\ndi akhir kalimat
+
+Corrector -> Corrector : **6. Kapitalisasi**\nHuruf pertama = Kapital
+
+Corrector -> Corrector : **7. Perbaiki Spasi**\nHapus spasi ganda\nHapus spasi sebelum\ntanda baca
+
+Corrector -> Corrector : deduplicateCorrections()
+
+Corrector -> Corrector : **Hitung Skor:**\nspelling: -15\ngrammar: -10\ntypo: -10\nword_choice: -8\npunctuation: -5\nstructure: -3\nscore = max(0, 100-penalty)
+
+Corrector -> Corrector : generateSuggestions()
+
+Corrector --> LangTool : CorrectionResult {\n  correctedText,\n  corrections[],\n  overallScore,\n  suggestions[]\n}
+deactivate Corrector
+
+LangTool -> LangTool : Merge API results +\nRule-based results\n(deduplicate)
+
+LangTool --> CorrPage : Final CorrectionResult
+deactivate LangTool
+
+== Tampilkan Hasil ==
+
+CorrPage --> User : Tampilkan:\n**1. Teks Terkoreksi**\n   (highlight perubahan)\n**2. Daftar Koreksi**\n   - Tipe (warna kode)\n   - Original -> Corrected\n   - Penjelasan\n**3. Skor: 0-100**\n**4. Saran Perbaikan**\n   (maks 4 saran)
+
+opt Pengguna ingin menyalin
+  User -> CorrPage : Klik "Salin"
+  CorrPage -> CorrPage : Copy to clipboard
+  CorrPage --> User : "Berhasil disalin!"
+end
+
+deactivate CorrPage
+
+@enduml

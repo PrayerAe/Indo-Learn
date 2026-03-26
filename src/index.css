@@ -1,70 +1,79 @@
 @import "tailwindcss";
 
-/* CSS Custom Properties for theming - Modern & Vibrant */
+/* ============================================
+   🇮🇩 INDO-LEARN - TEMA MERAH PUTIH INDONESIA
+   Bold Indonesian Flag Theme with Modern Design
+   ============================================ */
+
 @theme {
-  /* Background & Foreground */
-  --color-background: hsl(220 20% 99%);
-  --color-foreground: hsl(224 71% 4%);
+  /* Background - Clean White with subtle red tint */
+  --color-background: hsl(0 20% 99%);
+  --color-foreground: hsl(0 10% 8%);
 
   /* Cards & Popovers */
   --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(224 71% 4%);
+  --color-card-foreground: hsl(0 10% 8%);
   --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(224 71% 4%);
+  --color-popover-foreground: hsl(0 10% 8%);
 
-  /* Primary - Vibrant Indigo/Purple */
-  --color-primary: hsl(250 91% 63%);
+  /* Primary - Bold Indonesian Red */
+  --color-primary: hsl(0 90% 45%);
   --color-primary-foreground: hsl(0 0% 100%);
 
-  /* Secondary - Soft Lavender */
-  --color-secondary: hsl(250 30% 96%);
-  --color-secondary-foreground: hsl(250 50% 35%);
+  /* Secondary - Soft Red Tint */
+  --color-secondary: hsl(0 80% 96%);
+  --color-secondary-foreground: hsl(0 80% 30%);
 
   /* Muted */
-  --color-muted: hsl(220 14% 96%);
-  --color-muted-foreground: hsl(220 9% 46%);
+  --color-muted: hsl(0 15% 95%);
+  --color-muted-foreground: hsl(0 5% 40%);
 
-  /* Accent - Vibrant Teal */
-  --color-accent: hsl(172 66% 94%);
-  --color-accent-foreground: hsl(172 66% 30%);
+  /* Accent - Deep Maroon */
+  --color-accent: hsl(0 85% 92%);
+  --color-accent-foreground: hsl(0 85% 25%);
 
   /* Destructive */
-  --color-destructive: hsl(0 84% 60%);
+  --color-destructive: hsl(0 90% 50%);
   --color-destructive-foreground: hsl(0 0% 100%);
 
   /* Border & Input */
-  --color-border: hsl(220 13% 91%);
-  --color-input: hsl(220 13% 91%);
-  --color-ring: hsl(250 91% 63%);
+  --color-border: hsl(0 20% 88%);
+  --color-input: hsl(0 20% 88%);
+  --color-ring: hsl(0 90% 45%);
 
-  /* Success - Emerald Green */
-  --color-success: hsl(160 84% 39%);
+  /* Success - Emerald */
+  --color-success: hsl(152 76% 40%);
   --color-success-foreground: hsl(0 0% 100%);
 
-  /* Warning - Amber */
-  --color-warning: hsl(38 92% 50%);
-  --color-warning-foreground: hsl(38 92% 10%);
+  /* Warning - Gold (Garuda) */
+  --color-warning: hsl(43 96% 50%);
+  --color-warning-foreground: hsl(43 96% 10%);
 
-  /* Info - Cyan */
-  --color-info: hsl(199 89% 48%);
+  /* Info */
+  --color-info: hsl(205 90% 50%);
   --color-info-foreground: hsl(0 0% 100%);
+
+  /* Indonesian Colors */
+  --color-merah: hsl(0 90% 45%);
+  --color-putih: hsl(0 0% 100%);
+  --color-emas: hsl(43 96% 50%);
 
   /* Border Radius */
   --radius-sm: 0.5rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.125rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
   --radius-2xl: 1.5rem;
   --radius-3xl: 2rem;
 
-  /* Shadows - More elegant with color tints */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 1px 3px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.03), 0 0 0 1px rgb(0 0 0 / 0.02);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.04), 0 0 0 1px rgb(0 0 0 / 0.02);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04), 0 0 0 1px rgb(0 0 0 / 0.02);
-  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.15), 0 0 0 1px rgb(0 0 0 / 0.02);
-  --shadow-glow: 0 0 20px -5px hsl(250 91% 63% / 0.4);
-  --shadow-glow-lg: 0 0 40px -10px hsl(250 91% 63% / 0.5);
+  /* Shadows with Red Tint */
+  --shadow-sm: 0 1px 2px 0 rgb(220 38 38 / 0.03), 0 1px 3px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(220 38 38 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.03);
+  --shadow-lg: 0 10px 15px -3px rgb(220 38 38 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-xl: 0 20px 25px -5px rgb(220 38 38 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgb(220 38 38 / 0.2);
+  --shadow-glow-red: 0 0 30px -5px hsl(0 90% 45% / 0.5);
+  --shadow-glow-gold: 0 0 30px -5px hsl(43 96% 50% / 0.5);
 }
 
 /* Base styles */
@@ -75,36 +84,28 @@
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-/* Dark mode overrides */
+/* Dark Mode - Night Indonesia */
 .dark {
-  --color-background: hsl(224 71% 4%);
+  --color-background: hsl(0 15% 4%);
   --color-foreground: hsl(0 0% 98%);
-  --color-card: hsl(224 71% 6%);
+  --color-card: hsl(0 15% 7%);
   --color-card-foreground: hsl(0 0% 98%);
-  --color-popover: hsl(224 71% 6%);
+  --color-popover: hsl(0 15% 7%);
   --color-popover-foreground: hsl(0 0% 98%);
-  --color-primary: hsl(250 91% 70%);
-  --color-primary-foreground: hsl(224 71% 4%);
-  --color-secondary: hsl(250 30% 14%);
-  --color-secondary-foreground: hsl(250 50% 90%);
-  --color-muted: hsl(224 30% 12%);
-  --color-muted-foreground: hsl(220 9% 65%);
-  --color-accent: hsl(172 50% 12%);
-  --color-accent-foreground: hsl(172 66% 75%);
-  --color-destructive: hsl(0 72% 55%);
-  --color-destructive-foreground: hsl(0 0% 100%);
-  --color-border: hsl(224 30% 16%);
-  --color-input: hsl(224 30% 16%);
-  --color-ring: hsl(250 91% 70%);
-  --color-success: hsl(160 84% 45%);
-  --color-success-foreground: hsl(160 84% 10%);
-  --color-warning: hsl(38 92% 55%);
-  --color-warning-foreground: hsl(38 92% 10%);
-  --color-info: hsl(199 89% 55%);
-  --color-info-foreground: hsl(199 89% 10%);
+  --color-primary: hsl(0 85% 55%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(0 40% 12%);
+  --color-secondary-foreground: hsl(0 60% 85%);
+  --color-muted: hsl(0 20% 10%);
+  --color-muted-foreground: hsl(0 5% 60%);
+  --color-accent: hsl(0 60% 12%);
+  --color-accent-foreground: hsl(0 80% 80%);
+  --color-border: hsl(0 20% 15%);
+  --color-input: hsl(0 20% 15%);
+  --color-ring: hsl(0 85% 55%);
 }
 
 /* Smooth scrolling */
@@ -112,61 +113,268 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
+/* Custom Scrollbar - Indonesian Red */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-muted);
-  border-radius: 4px;
+  background: hsl(0 20% 95%);
+  border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 4px;
+  background: linear-gradient(180deg, hsl(0 90% 50%) 0%, hsl(0 90% 40%) 100%);
+  border-radius: 5px;
+  border: 2px solid hsl(0 20% 95%);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-muted-foreground);
+  background: linear-gradient(180deg, hsl(0 90% 45%) 0%, hsl(0 90% 35%) 100%);
 }
 
-/* Selection color */
+.dark ::-webkit-scrollbar-track {
+  background: hsl(0 15% 10%);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, hsl(0 85% 55%) 0%, hsl(0 85% 45%) 100%);
+  border-color: hsl(0 15% 10%);
+}
+
+/* Selection - Red */
 ::selection {
-  background-color: hsl(250 91% 63% / 0.2);
-  color: inherit;
+  background-color: hsl(0 90% 45% / 0.25);
+  color: hsl(0 90% 25%);
 }
 
-/* Focus styles */
+/* Focus Ring */
 *:focus-visible {
-  outline: 2px solid var(--color-ring);
+  outline: 3px solid hsl(0 90% 45% / 0.5);
   outline-offset: 2px;
 }
 
-/* Custom animations */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+/* ============================================
+   🇮🇩 INDONESIAN FLAG HERO BACKGROUND
+   ============================================ */
+
+.bg-indonesia-hero {
+  position: relative;
+  background: linear-gradient(180deg,
+    hsl(0 90% 50%) 0%,
+    hsl(0 90% 45%) 48%,
+    hsl(0 0% 100%) 52%,
+    hsl(0 0% 99%) 100%
+  );
+  overflow: hidden;
 }
 
-@keyframes float-delayed {
+.bg-indonesia-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, hsl(0 0% 100% / 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, hsl(0 90% 30% / 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Animated Flag Background */
+.bg-flag-animated {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-flag-animated::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(135deg,
+    hsl(0 90% 52%) 0%,
+    hsl(0 90% 48%) 50%,
+    hsl(0 90% 45%) 100%
+  );
+  animation: flag-shimmer 3s ease-in-out infinite;
+}
+
+.bg-flag-animated::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(135deg,
+    hsl(0 0% 100%) 0%,
+    hsl(0 10% 98%) 50%,
+    hsl(0 0% 100%) 100%
+  );
+}
+
+@keyframes flag-shimmer {
+  0%, 100% {
+    background: linear-gradient(135deg,
+      hsl(0 90% 52%) 0%,
+      hsl(0 90% 48%) 50%,
+      hsl(0 90% 45%) 100%
+    );
+  }
+  50% {
+    background: linear-gradient(135deg,
+      hsl(0 90% 55%) 0%,
+      hsl(0 90% 50%) 50%,
+      hsl(0 90% 48%) 100%
+    );
+  }
+}
+
+/* ============================================
+   BOLD GRADIENT BACKGROUNDS
+   ============================================ */
+
+.bg-merah-bold {
+  background: linear-gradient(135deg,
+    hsl(0 95% 50%) 0%,
+    hsl(0 90% 45%) 50%,
+    hsl(0 85% 40%) 100%
+  );
+}
+
+.bg-merah-diagonal {
+  background: linear-gradient(135deg,
+    hsl(0 90% 50%) 0%,
+    hsl(0 90% 50%) 49%,
+    hsl(0 0% 100%) 51%,
+    hsl(0 0% 100%) 100%
+  );
+}
+
+.bg-indonesia-mesh {
+  background:
+    radial-gradient(ellipse at 0% 0%, hsl(0 90% 50% / 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 0%, hsl(0 90% 45% / 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, hsl(0 0% 100% / 0.8) 0%, transparent 60%),
+    radial-gradient(ellipse at 0% 100%, hsl(43 96% 50% / 0.1) 0%, transparent 40%),
+    linear-gradient(180deg, hsl(0 20% 99%) 0%, hsl(0 30% 97%) 100%);
+}
+
+.dark .bg-indonesia-mesh {
+  background:
+    radial-gradient(ellipse at 0% 0%, hsl(0 90% 50% / 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 0%, hsl(0 85% 45% / 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, hsl(0 15% 8% / 0.9) 0%, transparent 60%),
+    linear-gradient(180deg, hsl(0 15% 5%) 0%, hsl(0 20% 4%) 100%);
+}
+
+.bg-gradient-radial-red {
+  background: radial-gradient(ellipse at center, hsl(0 90% 50% / 0.15) 0%, transparent 70%);
+}
+
+/* ============================================
+   TEXT GRADIENTS - BOLD INDONESIA
+   ============================================ */
+
+.text-gradient {
+  background: linear-gradient(135deg,
+    hsl(0 95% 50%) 0%,
+    hsl(0 90% 40%) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-merah-putih {
+  background: linear-gradient(180deg,
+    hsl(0 90% 50%) 0%,
+    hsl(0 90% 50%) 45%,
+    hsl(0 0% 70%) 55%,
+    hsl(0 0% 50%) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg,
+    hsl(43 96% 55%) 0%,
+    hsl(38 92% 50%) 50%,
+    hsl(43 96% 45%) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-fire {
+  background: linear-gradient(135deg,
+    hsl(0 95% 50%) 0%,
+    hsl(20 95% 50%) 50%,
+    hsl(43 96% 50%) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   ANIMATIONS - INDONESIAN THEME
+   ============================================ */
+
+@keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-15px); }
 }
 
-@keyframes pulse-glow {
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes pulse-red {
   0%, 100% {
-    box-shadow: 0 0 20px -5px hsl(250 91% 63% / 0.4);
+    box-shadow: 0 0 0 0 hsl(0 90% 50% / 0.4);
   }
   50% {
-    box-shadow: 0 0 30px -5px hsl(250 91% 63% / 0.6);
+    box-shadow: 0 0 0 20px hsl(0 90% 50% / 0);
   }
 }
 
-@keyframes gradient-x {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+@keyframes glow-red {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(0 90% 50% / 0.3),
+                0 0 40px hsl(0 90% 50% / 0.2),
+                0 0 60px hsl(0 90% 50% / 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(0 90% 50% / 0.5),
+                0 0 60px hsl(0 90% 50% / 0.3),
+                0 0 90px hsl(0 90% 50% / 0.2);
+  }
+}
+
+@keyframes glow-gold {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(43 96% 50% / 0.3),
+                0 0 40px hsl(43 96% 50% / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(43 96% 50% / 0.5),
+                0 0 60px hsl(43 96% 50% / 0.3);
+  }
+}
+
+@keyframes wave-flag {
+  0% { transform: perspective(500px) rotateY(0deg) rotateX(0deg); }
+  25% { transform: perspective(500px) rotateY(5deg) rotateX(2deg); }
+  50% { transform: perspective(500px) rotateY(0deg) rotateX(0deg); }
+  75% { transform: perspective(500px) rotateY(-5deg) rotateX(-2deg); }
+  100% { transform: perspective(500px) rotateY(0deg) rotateX(0deg); }
 }
 
 @keyframes shimmer {
@@ -174,159 +382,263 @@ html {
   100% { background-position: 200% 0; }
 }
 
-@keyframes fade-up {
-  0% { opacity: 0; transform: translateY(20px); }
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(30px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes scale-in {
-  0% { opacity: 0; transform: scale(0.95); }
+  0% { opacity: 0; transform: scale(0.9); }
   100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes slide-in-right {
-  0% { opacity: 0; transform: translateX(20px); }
+  0% { opacity: 0; transform: translateX(30px); }
   100% { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes bounce-subtle {
+@keyframes rotate-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes bounce-gentle {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  50% { transform: translateY(-8px); }
 }
 
-/* Utility animation classes */
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float-delayed 7s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-.animate-gradient-x {
-  background-size: 200% 200%;
-  animation: gradient-x 15s ease infinite;
-}
-
+/* Animation Classes */
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+.animate-pulse-red { animation: pulse-red 2s ease-in-out infinite; }
+.animate-glow-red { animation: glow-red 3s ease-in-out infinite; }
+.animate-glow-gold { animation: glow-gold 3s ease-in-out infinite; }
+.animate-wave-flag { animation: wave-flag 4s ease-in-out infinite; }
 .animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.4),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
   background-size: 200% 100%;
   animation: shimmer 2s infinite;
 }
+.animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
+.animate-scale-in { animation: scale-in 0.5s ease-out forwards; }
+.animate-slide-in-right { animation: slide-in-right 0.5s ease-out forwards; }
+.animate-rotate-slow { animation: rotate-slow 20s linear infinite; }
+.animate-bounce-gentle { animation: bounce-gentle 2s ease-in-out infinite; }
 
-.animate-fade-up {
-  animation: fade-up 0.5s ease-out forwards;
-}
-
-.animate-scale-in {
-  animation: scale-in 0.4s ease-out forwards;
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right 0.4s ease-out forwards;
-}
-
-.animate-bounce-subtle {
-  animation: bounce-subtle 2s ease-in-out infinite;
-}
-
-/* Staggered animation delays */
+/* Animation Delays */
 .animate-delay-100 { animation-delay: 100ms; }
 .animate-delay-200 { animation-delay: 200ms; }
 .animate-delay-300 { animation-delay: 300ms; }
 .animate-delay-400 { animation-delay: 400ms; }
 .animate-delay-500 { animation-delay: 500ms; }
+.animate-delay-700 { animation-delay: 700ms; }
+.animate-delay-1000 { animation-delay: 1000ms; }
 
-/* Glassmorphism utilities */
+/* ============================================
+   GLASSMORPHISM - INDONESIAN STYLE
+   ============================================ */
+
 .glass {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(220, 38, 38, 0.1);
 }
 
-.glass-subtle {
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.glass-red {
+  background: rgba(220, 38, 38, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.glass-bold {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 2px solid rgba(220, 38, 38, 0.15);
+  box-shadow: 0 8px 32px rgba(220, 38, 38, 0.1);
 }
 
 .dark .glass {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 10, 10, 0.85);
+  border: 1px solid rgba(220, 38, 38, 0.15);
 }
 
-.dark .glass-subtle {
-  background: rgba(15, 23, 42, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+.dark .glass-red {
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(220, 38, 38, 0.25);
 }
 
-/* Gradient text utility */
-.text-gradient {
-  background: linear-gradient(135deg, hsl(250 91% 63%) 0%, hsl(280 91% 63%) 50%, hsl(310 91% 63%) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.dark .glass-bold {
+  background: rgba(15, 10, 10, 0.95);
+  border: 2px solid rgba(220, 38, 38, 0.2);
 }
 
-.text-gradient-gold {
-  background: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(45 92% 60%) 50%, hsl(38 92% 50%) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* ============================================
+   DECORATIVE ELEMENTS
+   ============================================ */
+
+/* Indonesian Flag Stripe */
+.flag-stripe {
+  position: relative;
+  overflow: hidden;
 }
 
-/* Gradient backgrounds */
-.bg-gradient-primary {
-  background: linear-gradient(135deg, hsl(250 91% 63%) 0%, hsl(280 91% 63%) 100%);
+.flag-stripe::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg,
+    hsl(0 90% 50%) 0%,
+    hsl(0 90% 50%) 50%,
+    hsl(0 0% 100%) 50%,
+    hsl(0 0% 100%) 100%
+  );
 }
 
-.bg-gradient-secondary {
-  background: linear-gradient(135deg, hsl(172 66% 50%) 0%, hsl(199 89% 48%) 100%);
+/* Red Top Bar */
+.merah-bar {
+  height: 6px;
+  background: linear-gradient(90deg,
+    hsl(0 90% 55%) 0%,
+    hsl(0 90% 50%) 30%,
+    hsl(0 90% 45%) 70%,
+    hsl(0 90% 50%) 100%
+  );
 }
 
-.bg-gradient-warm {
-  background: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(0 84% 60%) 100%);
+/* Animated Orbs */
+.orb-merah {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(0 90% 50% / 0.2) 0%, transparent 70%);
+  animation: float-slow 8s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.bg-gradient-mesh {
-  background:
-    radial-gradient(at 40% 20%, hsl(250 91% 63% / 0.15) 0px, transparent 50%),
-    radial-gradient(at 80% 0%, hsl(199 89% 48% / 0.1) 0px, transparent 50%),
-    radial-gradient(at 0% 50%, hsl(172 66% 50% / 0.1) 0px, transparent 50%),
-    radial-gradient(at 80% 50%, hsl(280 91% 63% / 0.1) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, hsl(250 91% 63% / 0.1) 0px, transparent 50%);
+.orb-putih {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(0 0% 100% / 0.5) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite;
+  pointer-events: none;
 }
 
-/* Hover effect utilities */
+.orb-emas {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsl(43 96% 50% / 0.15) 0%, transparent 70%);
+  animation: float-slow 10s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+/* Sparkle Effect */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, hsl(43 100% 60%) 0%, hsl(43 96% 50%) 100%);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: sparkle 2.5s ease-in-out infinite;
+}
+
+.sparkle-red {
+  background: linear-gradient(135deg, hsl(0 90% 60%) 0%, hsl(0 90% 50%) 100%);
+}
+
+/* ============================================
+   PATTERN BACKGROUNDS
+   ============================================ */
+
+.bg-dot-pattern-red {
+  background-image: radial-gradient(hsl(0 90% 50% / 0.12) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(hsl(0 90% 50% / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(0 90% 50% / 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.bg-batik-pattern {
+  background-image:
+    radial-gradient(circle at 25% 25%, hsl(0 90% 50% / 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 75% 75%, hsl(43 96% 50% / 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, hsl(0 0% 100% / 0.3) 0%, transparent 50%);
+  background-size: 80px 80px;
+}
+
+/* ============================================
+   CARD STYLES - INDONESIAN
+   ============================================ */
+
+.card-indonesia {
+  background: linear-gradient(180deg,
+    hsl(0 90% 50% / 0.03) 0%,
+    hsl(0 0% 100%) 20%,
+    hsl(0 0% 100%) 100%
+  );
+  border: 1px solid hsl(0 90% 50% / 0.1);
+  border-top: 3px solid hsl(0 90% 50%);
+}
+
+.card-merah {
+  background: linear-gradient(135deg,
+    hsl(0 90% 52%) 0%,
+    hsl(0 90% 45%) 100%
+  );
+  color: white;
+}
+
+.card-emas {
+  background: linear-gradient(135deg,
+    hsl(43 96% 55%) 0%,
+    hsl(38 92% 50%) 100%
+  );
+  color: hsl(38 92% 15%);
+}
+
+/* ============================================
+   HOVER & INTERACTIVE EFFECTS
+   ============================================ */
+
 .hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-xl);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -10px hsl(0 90% 50% / 0.2);
 }
 
-.hover-glow {
+.hover-glow-red {
   transition: box-shadow 0.3s ease;
 }
 
-.hover-glow:hover {
-  box-shadow: var(--shadow-glow);
+.hover-glow-red:hover {
+  box-shadow: 0 0 30px hsl(0 90% 50% / 0.3);
 }
 
-/* Card hover shine effect */
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Card Shine Effect */
 .card-shine {
   position: relative;
   overflow: hidden;
@@ -342,282 +654,227 @@ html {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.2),
     transparent
   );
-  transition: left 0.5s ease;
+  transition: left 0.6s ease;
 }
 
 .card-shine:hover::before {
   left: 100%;
 }
 
-/* Dot pattern background */
-.bg-dot-pattern {
-  background-image: radial-gradient(hsl(250 91% 63% / 0.1) 1px, transparent 1px);
-  background-size: 20px 20px;
+/* ============================================
+   SECTION BACKGROUNDS
+   ============================================ */
+
+.bg-section-hero {
+  position: relative;
+  background: linear-gradient(180deg,
+    hsl(0 30% 98%) 0%,
+    hsl(0 50% 96%) 50%,
+    hsl(0 0% 100%) 100%
+  );
+  overflow: hidden;
 }
 
-/* Grid pattern background */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(hsl(220 13% 91% / 0.5) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(220 13% 91% / 0.5) 1px, transparent 1px);
-  background-size: 40px 40px;
+.bg-section-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 400px;
+  background: linear-gradient(180deg,
+    hsl(0 90% 50% / 0.08) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
-.dark .bg-grid-pattern {
-  background-image:
-    linear-gradient(hsl(224 30% 16% / 0.5) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(224 30% 16% / 0.5) 1px, transparent 1px);
+.dark .bg-section-hero {
+  background: linear-gradient(180deg,
+    hsl(0 20% 6%) 0%,
+    hsl(0 15% 5%) 50%,
+    hsl(0 15% 4%) 100%
+  );
+}
+
+.dark .bg-section-hero::before {
+  background: linear-gradient(180deg,
+    hsl(0 90% 50% / 0.1) 0%,
+    transparent 100%
+  );
+}
+
+.bg-section-courses {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 20% 0%, hsl(0 90% 50% / 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, hsl(0 90% 50% / 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(0 30% 98%) 100%);
+  overflow: hidden;
+}
+
+.dark .bg-section-courses {
+  background:
+    radial-gradient(ellipse at 20% 0%, hsl(0 90% 50% / 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, hsl(0 90% 50% / 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, hsl(0 15% 5%) 0%, hsl(0 15% 4%) 100%);
 }
 
 /* ============================================
-   ANIMATED BACKGROUNDS - Course Section
+   BUTTON GRADIENTS
    ============================================ */
 
-/* Animated gradient orbs */
-@keyframes orb-float-1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(50px, -30px) scale(1.1); }
-  50% { transform: translate(20px, 40px) scale(0.9); }
-  75% { transform: translate(-30px, 20px) scale(1.05); }
+.btn-merah {
+  background: linear-gradient(135deg, hsl(0 90% 52%) 0%, hsl(0 90% 45%) 100%);
+  color: white;
+  box-shadow: 0 4px 15px hsl(0 90% 50% / 0.3);
+  transition: all 0.3s ease;
 }
 
-@keyframes orb-float-2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(-40px, 30px) scale(0.95); }
-  50% { transform: translate(30px, -40px) scale(1.1); }
-  75% { transform: translate(20px, 10px) scale(1); }
+.btn-merah:hover {
+  background: linear-gradient(135deg, hsl(0 90% 55%) 0%, hsl(0 90% 48%) 100%);
+  box-shadow: 0 6px 20px hsl(0 90% 50% / 0.4);
+  transform: translateY(-2px);
 }
 
-@keyframes orb-float-3 {
-  0%, 100% { transform: translate(0, 0) scale(1.05); }
-  33% { transform: translate(-20px, -50px) scale(0.9); }
-  66% { transform: translate(40px, 20px) scale(1.15); }
+.btn-putih {
+  background: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(0 10% 97%) 100%);
+  color: hsl(0 90% 45%);
+  border: 2px solid hsl(0 90% 50% / 0.2);
+  box-shadow: 0 4px 15px hsl(0 0% 0% / 0.05);
+  transition: all 0.3s ease;
 }
 
-@keyframes color-shift {
-  0%, 100% { filter: hue-rotate(0deg); }
-  50% { filter: hue-rotate(30deg); }
+.btn-putih:hover {
+  border-color: hsl(0 90% 50% / 0.4);
+  box-shadow: 0 6px 20px hsl(0 90% 50% / 0.15);
+  transform: translateY(-2px);
 }
 
-@keyframes wave {
-  0% { transform: translateX(0) translateY(0); }
-  50% { transform: translateX(-25px) translateY(10px); }
-  100% { transform: translateX(0) translateY(0); }
+.btn-emas {
+  background: linear-gradient(135deg, hsl(43 96% 55%) 0%, hsl(38 92% 50%) 100%);
+  color: hsl(38 92% 15%);
+  box-shadow: 0 4px 15px hsl(43 96% 50% / 0.3);
+  transition: all 0.3s ease;
 }
 
-@keyframes morph {
-  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
-  25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
-  50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
-  75% { border-radius: 60% 40% 60% 30% / 70% 30% 50% 60%; }
+.btn-emas:hover {
+  background: linear-gradient(135deg, hsl(43 96% 60%) 0%, hsl(38 92% 55%) 100%);
+  box-shadow: 0 6px 20px hsl(43 96% 50% / 0.4);
+  transform: translateY(-2px);
 }
 
-/* Animated background container for courses section */
-.bg-courses-animated {
+/* ============================================
+   SPECIAL INDONESIAN ELEMENTS
+   ============================================ */
+
+/* Flag Icon Container */
+.flag-icon-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px hsl(0 90% 50% / 0.2);
+}
+
+.flag-icon-container .merah {
+  flex: 1;
+  background: linear-gradient(90deg, hsl(0 90% 52%) 0%, hsl(0 90% 48%) 100%);
+}
+
+.flag-icon-container .putih {
+  flex: 1;
+  background: linear-gradient(90deg, hsl(0 0% 100%) 0%, hsl(0 5% 98%) 100%);
+}
+
+/* Garuda Golden Accent */
+.garuda-accent {
+  background: linear-gradient(135deg,
+    hsl(43 96% 55%) 0%,
+    hsl(38 92% 50%) 50%,
+    hsl(43 96% 45%) 100%
+  );
+}
+
+/* Progress Bar - Indonesian */
+.progress-merah {
+  background: linear-gradient(90deg,
+    hsl(0 90% 55%) 0%,
+    hsl(0 90% 50%) 50%,
+    hsl(0 90% 45%) 100%
+  );
+}
+
+/* Badge Indonesian */
+.badge-merah {
+  background: linear-gradient(135deg, hsl(0 90% 52%) 0%, hsl(0 90% 45%) 100%);
+  color: white;
+  box-shadow: 0 2px 8px hsl(0 90% 50% / 0.3);
+}
+
+.badge-putih {
+  background: white;
+  color: hsl(0 90% 45%);
+  border: 2px solid hsl(0 90% 50% / 0.3);
+}
+
+.badge-emas {
+  background: linear-gradient(135deg, hsl(43 96% 55%) 0%, hsl(38 92% 50%) 100%);
+  color: hsl(38 92% 15%);
+  box-shadow: 0 2px 8px hsl(43 96% 50% / 0.3);
+}
+
+/* ============================================
+   ANIMATED BACKGROUND ELEMENTS
+   ============================================ */
+
+.bg-animated-indonesia {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, hsl(220 20% 99%) 0%, hsl(250 30% 97%) 50%, hsl(199 30% 97%) 100%);
 }
 
-.dark .bg-courses-animated {
-  background: linear-gradient(135deg, hsl(224 71% 4%) 0%, hsl(250 30% 8%) 50%, hsl(224 50% 6%) 100%);
+.bg-animated-indonesia::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, hsl(0 90% 50% / 0.15) 0%, transparent 60%);
+  border-radius: 50%;
+  top: -300px;
+  right: -200px;
+  animation: float-slow 15s ease-in-out infinite;
 }
 
-.bg-courses-animated::before {
+.bg-animated-indonesia::after {
   content: '';
   position: absolute;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, hsl(250 91% 63% / 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, hsl(43 96% 50% / 0.1) 0%, transparent 60%);
   border-radius: 50%;
-  top: -200px;
-  right: -100px;
-  animation: orb-float-1 20s ease-in-out infinite, morph 15s ease-in-out infinite;
+  bottom: -250px;
+  left: -150px;
+  animation: float 12s ease-in-out infinite reverse;
 }
 
-.bg-courses-animated::after {
-  content: '';
+/* Wave Animation at Bottom */
+.wave-bottom {
   position: absolute;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, hsl(172 66% 50% / 0.12) 0%, transparent 70%);
-  border-radius: 50%;
-  bottom: -150px;
-  left: -100px;
-  animation: orb-float-2 25s ease-in-out infinite, morph 18s ease-in-out infinite reverse;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 Q 300 0 600 50 T 1200 50 L 1200 100 L 0 100 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-size: 1200px 100px;
+  background-repeat: repeat-x;
 }
 
-/* Third animated orb */
-.bg-orb-extra {
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, hsl(38 92% 50% / 0.1) 0%, transparent 70%);
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  animation: orb-float-3 22s ease-in-out infinite, color-shift 10s ease-in-out infinite;
-  pointer-events: none;
-}
-
-/* Animated lines/waves */
-.bg-wave-lines {
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 Q 25 0, 50 10 T 100 10' stroke='%236366f1' stroke-width='0.5' fill='none' opacity='0.1'/%3E%3C/svg%3E");
-  background-size: 100px 20px;
-  animation: wave 8s linear infinite;
-  opacity: 0.5;
-}
-
-/* Floating particles */
-@keyframes particle-float {
-  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
-  50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
-}
-
-.particle {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  background: linear-gradient(135deg, hsl(250 91% 63%) 0%, hsl(280 91% 63%) 100%);
-  border-radius: 50%;
-  animation: particle-float 4s ease-in-out infinite;
-}
-
-/* Card background patterns */
-.card-pattern-dots {
-  background-image: radial-gradient(circle, hsl(250 91% 63% / 0.08) 1.5px, transparent 1.5px);
-  background-size: 16px 16px;
-}
-
-.card-pattern-diagonal {
-  background-image: repeating-linear-gradient(
-    45deg,
-    transparent,
-    transparent 10px,
-    hsl(250 91% 63% / 0.03) 10px,
-    hsl(250 91% 63% / 0.03) 11px
-  );
-}
-
-/* Course card gradient overlays */
-.card-gradient-green {
-  background: linear-gradient(135deg,
-    hsl(160 84% 39% / 0.9) 0%,
-    hsl(172 66% 40% / 0.95) 50%,
-    hsl(160 84% 35% / 0.9) 100%
-  );
-}
-
-.card-gradient-blue {
-  background: linear-gradient(135deg,
-    hsl(217 91% 60% / 0.9) 0%,
-    hsl(250 91% 63% / 0.95) 50%,
-    hsl(199 89% 48% / 0.9) 100%
-  );
-}
-
-.card-gradient-purple {
-  background: linear-gradient(135deg,
-    hsl(280 91% 60% / 0.9) 0%,
-    hsl(310 91% 55% / 0.95) 50%,
-    hsl(250 91% 63% / 0.9) 100%
-  );
-}
-
-/* Animated icon container */
-@keyframes icon-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-
-@keyframes icon-rotate {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes icon-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.icon-animated-pulse {
-  animation: icon-pulse 3s ease-in-out infinite;
-}
-
-.icon-animated-bounce {
-  animation: icon-bounce 2s ease-in-out infinite;
-}
-
-.icon-animated-rotate {
-  animation: icon-rotate 20s linear infinite;
-}
-
-/* Glowing border effect */
-@keyframes border-glow {
-  0%, 100% {
-    box-shadow: 0 0 5px hsl(250 91% 63% / 0.3),
-                0 0 10px hsl(250 91% 63% / 0.2),
-                0 0 20px hsl(250 91% 63% / 0.1);
-  }
-  50% {
-    box-shadow: 0 0 10px hsl(250 91% 63% / 0.5),
-                0 0 20px hsl(250 91% 63% / 0.3),
-                0 0 30px hsl(250 91% 63% / 0.2);
-  }
-}
-
-.border-glow-animated {
-  animation: border-glow 3s ease-in-out infinite;
-}
-
-/* Noise texture overlay */
-.noise-overlay {
-  position: absolute;
-  inset: 0;
-  opacity: 0.03;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-}
-
-/* Sparkle effect */
-@keyframes sparkle {
-  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1) rotate(180deg); }
-}
-
-.sparkle {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: linear-gradient(135deg, hsl(45 100% 70%) 0%, hsl(38 92% 50%) 100%);
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-  animation: sparkle 2s ease-in-out infinite;
-}
-
-/* Gradient text variations */
-.text-gradient-blue {
-  background: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(199 89% 48%) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.text-gradient-green {
-  background: linear-gradient(135deg, hsl(160 84% 39%) 0%, hsl(172 66% 50%) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.text-gradient-purple {
-  background: linear-gradient(135deg, hsl(280 91% 60%) 0%, hsl(310 91% 55%) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.dark .wave-bottom {
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 Q 300 0 600 50 T 1200 50 L 1200 100 L 0 100 Z' fill='%230f0a0a'/%3E%3C/svg%3E");
+  background-size: 1200px 100px;
+  background-repeat: repeat-x;
 }

@@ -1,0 +1,122 @@
+@startuml Activity_Belajar
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ActivityFontSize 12
+
+skinparam activity {
+  BackgroundColor #FFEAEA
+  BorderColor #DC2626
+  ArrowColor #DC2626
+  DiamondBackgroundColor #FEF3C7
+  DiamondBorderColor #D97706
+}
+
+title **Activity Diagram - Alur Pembelajaran IndoLearn**
+
+start
+
+:Pengguna membuka aplikasi IndoLearn;
+
+:Pengguna melakukan **Login**
+(Input Email & Password);
+
+if (Validasi berhasil?) then (Ya)
+  :Redirect ke **Dashboard**;
+  :Menampilkan statistik:
+  - XP & Level
+  - Streak Harian
+  - Pelajaran Terselesaikan
+  - Target Harian;
+else (Tidak)
+  :Tampilkan pesan error;
+  :Kembali ke form Login;
+  stop
+endif
+
+:Pengguna memilih menu **Kursus**;
+
+:Menampilkan katalog kursus;
+
+if (Ingin memfilter?) then (Ya)
+  :Filter berdasarkan:
+  - Level (Pemula/Menengah/Lanjutan)
+  - Kategori (BIPA/Anak/Bisnis/dll);
+  :Tampilkan kursus terfilter;
+else (Tidak)
+endif
+
+:Pengguna memilih **Kursus**;
+
+:Menampilkan detail kursus:
+- Deskripsi
+- Jumlah Pelajaran
+- Estimasi Waktu
+- Daftar Pelajaran;
+
+:Pengguna memilih **Pelajaran**;
+
+partition "**Fase Pelajaran**" {
+
+  :== **Fase 1: Content (Materi)**
+  Membaca materi pembelajaran
+  (teks, heading, contoh, tabel, tips);
+
+  :== **Fase 2: Vocabulary (Kosakata)**
+  Mempelajari kata-kata baru
+  (kata, terjemahan, pengucapan, contoh);
+
+  :== **Fase 3: Flashcard**
+  Latihan mengingat kosakata
+  (depan, belakang, hint, difficulty);
+
+  :== **Fase 4: Dialog Interaktif**
+  Latihan percakapan
+  (situasi, karakter, dialog, praktik);
+
+  :== **Fase 5: Writing (Menulis)**
+  Latihan menulis kalimat/paragraf
+  (prompt, instruksi, jawaban contoh);
+
+  :== **Fase 6: Quiz**
+  Mengerjakan soal evaluasi
+  (pilihan ganda, isian, mencocokkan);
+
+  :== **Fase 7: Complete**
+  Pelajaran selesai!;
+}
+
+:Sistem menghitung skor quiz;
+
+:Sistem memberikan **XP Reward**;
+
+:Update data:
+- addProgress(lessonId, score)
+- addXp(xpReward)
+- updateStreak()
+- calculateLevel();
+
+:Simpan ke **localStorage**
+(progress-storage);
+
+if (Naik level?) then (Ya)
+  :Tampilkan notifikasi
+  "Level Up!";
+else (Tidak)
+endif
+
+if (Achievement terbuka?) then (Ya)
+  :Tampilkan badge
+  achievement baru;
+else (Tidak)
+endif
+
+if (Lanjut belajar?) then (Ya)
+  :Kembali ke katalog kursus;
+  detach
+else (Tidak)
+  :Kembali ke Dashboard;
+endif
+
+stop
+
+@enduml

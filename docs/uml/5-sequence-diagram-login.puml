@@ -1,0 +1,86 @@
+@startuml Sequence_Login
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+skinparam sequence {
+  ArrowColor #DC2626
+  LifeLineBorderColor #DC2626
+  LifeLineBackgroundColor #FFEAEA
+  ParticipantBackgroundColor #DC2626
+  ParticipantFontColor white
+  ParticipantBorderColor #991B1B
+  ActorBorderColor #DC2626
+  ActorBackgroundColor #FFEAEA
+  GroupBackgroundColor #FFF5F5
+  GroupBorderColor #DC2626
+  DividerBackgroundColor #FEF3C7
+  DividerBorderColor #D97706
+}
+
+title **Sequence Diagram - Proses Login IndoLearn**
+
+actor "Pengguna" as User
+participant "Login.tsx\n(UI Component)" as LoginPage
+participant "useAuthStore\n(Zustand Store)" as AuthStore
+database "localStorage\n(auth-storage)" as Storage
+
+== Proses Login ==
+
+User -> LoginPage : Mengisi form\n(email & password)
+activate LoginPage
+
+LoginPage -> LoginPage : Validasi form:\n- Email format valid?\n- Password >= 6 karakter?
+
+alt Validasi Gagal
+  LoginPage --> User : Tampilkan error:\n"Email tidak valid" /\n"Password minimal 6 karakter"
+else Validasi Berhasil
+
+  LoginPage -> LoginPage : setLoading(true)\nTampilkan spinner
+
+  LoginPage -> AuthStore : login({\n  id, email, name,\n  level: 1, xp: 0,\n  streak: 0\n})
+  activate AuthStore
+
+  AuthStore -> AuthStore : Set state:\n- user = userData\n- isAuthenticated = true\n- isLoading = false
+
+  AuthStore -> Storage : persist({\n  user: userData,\n  isAuthenticated: true\n})
+  activate Storage
+  Storage --> AuthStore : Data tersimpan
+  deactivate Storage
+
+  AuthStore --> LoginPage : State updated
+  deactivate AuthStore
+
+  LoginPage -> LoginPage : navigate('/dashboard')
+
+  LoginPage --> User : Redirect ke\n**Dashboard**
+
+end
+
+deactivate LoginPage
+
+== Proses Logout ==
+
+User -> LoginPage : Klik "Keluar"
+activate LoginPage
+
+LoginPage -> AuthStore : logout()
+activate AuthStore
+
+AuthStore -> AuthStore : Set state:\n- user = null\n- isAuthenticated = false
+
+AuthStore -> Storage : persist({\n  user: null,\n  isAuthenticated: false\n})
+activate Storage
+Storage --> AuthStore : Data dihapus
+deactivate Storage
+
+AuthStore --> LoginPage : State updated
+deactivate AuthStore
+
+LoginPage -> LoginPage : navigate('/')
+
+LoginPage --> User : Redirect ke\n**Landing Page**
+
+deactivate LoginPage
+
+@enduml

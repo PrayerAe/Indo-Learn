@@ -5,7 +5,7 @@ interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
   value: number
   max?: number
   showLabel?: boolean
-  variant?: 'default' | 'gradient' | 'success' | 'warning'
+  variant?: 'default' | 'gradient' | 'success' | 'warning' | 'indonesia'
   size?: 'sm' | 'default' | 'lg'
 }
 
@@ -21,9 +21,10 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
 
     const barVariants = {
       default: 'bg-primary',
-      gradient: 'bg-linear-to-r from-primary via-violet-500 to-purple-500',
-      success: 'bg-linear-to-r from-emerald-500 to-teal-500',
-      warning: 'bg-linear-to-r from-amber-500 to-orange-500',
+      gradient: 'bg-linear-to-r from-red-600 via-red-500 to-red-400',
+      success: 'bg-linear-to-r from-emerald-600 to-emerald-500',
+      warning: 'bg-linear-to-r from-amber-500 to-amber-400',
+      indonesia: 'bg-linear-to-r from-red-600 to-red-500',
     }
 
     return (
@@ -35,7 +36,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
           aria-valuemax={max}
           aria-valuenow={value}
           className={cn(
-            'relative w-full overflow-hidden rounded-full bg-secondary/50',
+            'relative w-full overflow-hidden rounded-full bg-red-100/50 dark:bg-red-900/20',
             sizeClasses[size],
             className
           )}
@@ -53,7 +54,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
             style={{ width: `${percentage}%` }}
           >
             {/* Shine effect on the bar */}
-            <div className="absolute inset-0 bg-linear-to-r from-white/0 via-white/20 to-white/0" />
+            <div className="absolute inset-0 bg-linear-to-r from-white/0 via-white/25 to-white/0" />
           </div>
         </div>
         {showLabel && (

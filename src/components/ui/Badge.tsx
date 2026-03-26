@@ -8,21 +8,25 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          'border-transparent bg-linear-to-r from-primary to-primary/90 text-primary-foreground shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30',
+          'border-transparent bg-gradient-to-r from-red-600 to-red-500 text-white shadow-md shadow-red-500/20 hover:shadow-lg hover:shadow-red-500/30',
         secondary:
-          'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80',
+          'border-transparent bg-red-50 text-red-700 hover:bg-red-100',
         destructive:
-          'border-transparent bg-linear-to-r from-destructive to-destructive/90 text-destructive-foreground shadow-md shadow-destructive/20',
+          'border-transparent bg-gradient-to-r from-red-700 to-red-600 text-white shadow-md shadow-red-700/20',
         outline:
-          'border-border/50 bg-background/50 text-foreground backdrop-blur-sm hover:bg-muted/50',
+          'border-red-200/50 bg-white/80 text-red-700 backdrop-blur-sm hover:bg-red-50',
         success:
-          'border-transparent bg-linear-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20',
+          'border-transparent bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-md shadow-emerald-500/20',
         warning:
-          'border-transparent bg-linear-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/20',
+          'border-transparent bg-gradient-to-r from-amber-500 to-amber-400 text-white shadow-md shadow-amber-500/20',
         info:
-          'border-transparent bg-linear-to-r from-blue-500 to-indigo-500 text-white shadow-md shadow-blue-500/20',
+          'border-transparent bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-md shadow-blue-500/20',
         glass:
           'border-white/20 bg-white/10 backdrop-blur-md text-foreground',
+        gold:
+          'border-transparent bg-gradient-to-r from-amber-500 to-amber-400 text-white shadow-md shadow-amber-500/20',
+        indonesia:
+          'border-red-200/50 bg-gradient-to-r from-red-50 to-white text-red-700 shadow-sm',
       },
     },
     defaultVariants: {

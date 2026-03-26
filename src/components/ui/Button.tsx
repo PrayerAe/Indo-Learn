@@ -8,21 +8,25 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-gradient-to-r from-primary to-primary/90 text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/0 before:via-white/20 before:to-white/0 before:translate-x-[-200%] hover:before:translate-x-[200%] before:transition-transform before:duration-700',
+          'bg-gradient-to-r from-red-600 to-red-500 text-white shadow-lg shadow-red-500/25 hover:shadow-xl hover:shadow-red-500/30 hover:-translate-y-0.5 before:absolute before:inset-0 before:bg-gradient-to-r before:from-white/0 before:via-white/20 before:to-white/0 before:translate-x-[-200%] hover:before:translate-x-[200%] before:transition-transform before:duration-700',
         destructive:
-          'bg-gradient-to-r from-destructive to-destructive/90 text-destructive-foreground shadow-lg shadow-destructive/25 hover:shadow-xl hover:shadow-destructive/30 hover:-translate-y-0.5',
+          'bg-gradient-to-r from-red-700 to-red-600 text-white shadow-lg shadow-red-700/25 hover:shadow-xl hover:shadow-red-700/30 hover:-translate-y-0.5',
         outline:
-          'border-2 border-border bg-background/80 backdrop-blur-sm shadow-sm hover:bg-accent/50 hover:border-primary/30 hover:text-accent-foreground hover:-translate-y-0.5',
+          'border-2 border-red-200 bg-white/80 backdrop-blur-sm shadow-sm hover:bg-red-50 hover:border-red-300 hover:text-red-600 hover:-translate-y-0.5',
         secondary:
-          'bg-secondary text-secondary-foreground shadow-md hover:bg-secondary/80 hover:shadow-lg hover:-translate-y-0.5',
+          'bg-red-50 text-red-700 shadow-md hover:bg-red-100 hover:shadow-lg hover:-translate-y-0.5',
         ghost:
-          'hover:bg-accent/80 hover:text-accent-foreground hover:shadow-sm',
+          'hover:bg-red-50 hover:text-red-600 hover:shadow-sm',
         link:
-          'text-primary underline-offset-4 hover:underline decoration-2 decoration-primary/50 hover:decoration-primary',
+          'text-red-600 underline-offset-4 hover:underline decoration-2 decoration-red-400 hover:decoration-red-600',
         success:
-          'bg-gradient-to-r from-success to-success/90 text-success-foreground shadow-lg shadow-success/25 hover:shadow-xl hover:shadow-success/30 hover:-translate-y-0.5',
+          'bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5',
         glass:
-          'bg-white/10 backdrop-blur-md border border-white/20 text-foreground shadow-lg hover:bg-white/20 hover:shadow-xl hover:-translate-y-0.5',
+          'bg-white/20 backdrop-blur-md border border-white/30 text-foreground shadow-lg hover:bg-white/30 hover:shadow-xl hover:-translate-y-0.5',
+        gold:
+          'bg-gradient-to-r from-amber-500 to-amber-400 text-white shadow-lg shadow-amber-500/25 hover:shadow-xl hover:shadow-amber-500/30 hover:-translate-y-0.5',
+        merahPutih:
+          'bg-gradient-to-b from-red-600 via-red-600 to-white text-white shadow-lg shadow-red-500/25 hover:shadow-xl hover:shadow-red-500/30 hover:-translate-y-0.5 border border-red-200',
       },
       size: {
         default: 'h-11 px-5 py-2.5',
